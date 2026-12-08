@@ -13,3 +13,11 @@
 - Pourquoi : ne garder que mes thèmes perso, plus un thème de secours
 - `omarchy refresh pacman` écrase pacman.conf : il faut remettre la ligne
 - Pour annuler : retirer la ligne NoExtract, puis `sudo pacman -S omarchy`
+
+## 2026-12-08 : Immodata et LearnHarness dans le lanceur (Super + Espace)
+- `~/.local/share/applications/immodata.desktop` : lance `~/.local/bin/immodata` dans un terminal (`Terminal=true`)
+- AppImage LearnHarness 0.8.0 rangée dans `~/Applications/LearnHarness.AppImage` (pas dans chezmoi, ~190 Mo)
+- `~/.local/share/applications/learnharness.desktop` + icône `~/.local/share/icons/learnharness.png` (extraite de l'AppImage)
+- Paquet `fuse2` installé : nécessaire pour lancer toute AppImage (libfuse.so.2)
+- Mise à jour de LearnHarness : remplacer le fichier dans ~/Applications en gardant le même nom
+- Pour annuler : supprimer les deux .desktop, l'icône et l'AppImage ; `sudo pacman -Rns fuse2`

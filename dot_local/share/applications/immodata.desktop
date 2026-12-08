@@ -1,0 +1,8 @@
+ [Desktop Entry]
+Type=Application
+Name=ImmoData
+Comment=Lancer ImmoData
+Exec=xdg-terminal-exec /home/nico/.local/bin/immodata
+Icon=applications-office
+Terminal=false
+Categories=Utility

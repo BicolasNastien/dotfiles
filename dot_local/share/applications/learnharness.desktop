@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=LearnHarness
+Exec=/home/nico/Applications/LearnHarness.AppImage
+Icon=/home/nico/.local/share/icons/learnharness.png
+Terminal=false
+Categories=Education
