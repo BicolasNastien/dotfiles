@@ -33,3 +33,5 @@
 	email = nicolas.bastien.dev@gmail.com
 [includeIf "gitdir:~/Work/cebios/"]
 	path = /home/nico/.gitconfig-pro
+[url "git@github-perso:BicolasNastien/"]
+	insteadOf = git@github.com:BicolasNastien/
