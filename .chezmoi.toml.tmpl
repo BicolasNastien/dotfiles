@@ -1,0 +1,5 @@
+{{- /* Profil du poste, demandé une seule fois par « chezmoi init ». */ -}}
+{{- $defaut := includeTemplate "profil" (dict "chezmoi" .chezmoi) | trim -}}
+{{- $profil := promptChoiceOnce . "profil" "Profil du poste" (list "omarchy" "mac" "claude") $defaut -}}
+[data]
+    profil = {{ $profil | quote }}

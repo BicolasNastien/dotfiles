@@ -5,3 +5,27 @@ README.md
 .config/omarchy/defaults
 .config/omarchy/themed
 **/*.bak
+
+{{- $profil := includeTemplate "profil" . | trim }}
+{{- if ne $profil "omarchy" }}
+# Hors Omarchy : tout ignorer, sauf ce qui est listé ci-dessous.
+**
+!.agents
+!.agents/AGENTS.md
+!.claude
+!.claude/CLAUDE.md
+!.claude/settings.json
+{{- if lookPath "rtk" }}
+!.claude/RTK.md
+{{- end }}
+{{- if eq $profil "mac" }}
+!.config
+!.config/git
+!.config/git/**
+!.config/nvim
+!.config/nvim/**
+!.config/starship.toml
+{{- end }}
+{{- else if not (lookPath "rtk") }}
+.claude/RTK.md
+{{- end }}

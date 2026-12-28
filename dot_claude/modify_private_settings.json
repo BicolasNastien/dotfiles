@@ -1,0 +1,20 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Impose les réglages communs et garde tous les autres réglages du poste. */ -}}
+{{- $settings := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- range $key, $value := includeTemplate "settings-commun.json" . | fromJson -}}
+{{-   $_ := set $settings $key $value -}}
+{{- end -}}
+{{- /* Ajoute le hook RTK si rtk est installé et que le hook est absent. */ -}}
+{{- if and (lookPath "rtk") (not (contains "rtk hook claude" (toJson $settings))) -}}
+{{-   $hooks := dict -}}
+{{-   if hasKey $settings "hooks" -}}{{- $hooks = get $settings "hooks" -}}{{- end -}}
+{{-   $pre := list -}}
+{{-   if hasKey $hooks "PreToolUse" -}}{{- $pre = get $hooks "PreToolUse" -}}{{- end -}}
+{{-   $rtk := dict "matcher" "Bash" "hooks" (list (dict "type" "command" "command" "rtk hook claude")) -}}
+{{-   $_ := set $hooks "PreToolUse" (append $pre $rtk) -}}
+{{-   $_ := set $settings "hooks" $hooks -}}
+{{- end -}}
+{{ toPrettyJson $settings }}

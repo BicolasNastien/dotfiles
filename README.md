@@ -69,6 +69,33 @@ supprimer directement sa copie dans le dépôt (`rm ~/.local/share/chezmoi/dot_c
 
 Après un changement de config : `hyprctl reload` (Hyprland), `omarchy restart terminal`, etc.
 
+## Profils de poste
+
+`chezmoi init` demande un profil, une seule fois par poste :
+
+| Profil | Ce qui est installé |
+| --- | --- |
+| `omarchy` | Tout |
+| `mac` | Git, Neovim, Starship et Claude Code |
+| `claude` | Claude Code seulement (serveur, conteneur, poste pro) |
+
+Hors `omarchy`, un nouveau fichier n'est installé que s'il est listé dans `.chezmoiignore`.
+Sans question : `chezmoi init --promptChoice "Profil du poste=claude" <dépôt>`.
+
+## Claude Code
+
+| Fichier installé | Source |
+| --- | --- |
+| `~/.agents/AGENTS.md` (consignes globales) | `dot_agents/AGENTS.md.tmpl` |
+| `~/.claude/CLAUDE.md` | lien vers `~/.agents/AGENTS.md` |
+| `~/.claude/RTK.md`, si `rtk` est installé | `dot_claude/private_RTK.md` |
+| `~/.claude/settings.json` | `.chezmoitemplates/settings-commun.json`, fusionné |
+
+- Pour les consignes et les réglages, modifier la **source** : `chezmoi re-add` ne reprend pas les modèles.
+- Les réglages de `settings-commun.json` sont imposés à chaque `apply`. Tous les autres
+  (plugins, `autoMode`, permissions) restent ceux du poste et ne sont jamais publiés.
+- Ne jamais ajouter `~/.claude/settings.json` avec `chezmoi add`, ni `.credentials.json`.
+
 ## Fichiers ignorés
 
 Voir [`.chezmoiignore`](.chezmoiignore) : ce README, `SYSTEM-CHANGES.md`, les `.git` des thèmes clonés,

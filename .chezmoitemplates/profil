@@ -1,0 +1,6 @@
+{{- /* Profil choisi à l'init, sinon déduit du système. */ -}}
+{{- if hasKey . "profil" -}}{{ .profil }}
+{{- else if eq .chezmoi.os "darwin" -}}mac
+{{- else if and (hasKey .chezmoi "osRelease") (eq (dig "id" "" .chezmoi.osRelease) "omarchy") -}}omarchy
+{{- else -}}claude
+{{- end -}}

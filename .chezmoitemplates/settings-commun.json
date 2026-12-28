@@ -1,0 +1,11 @@
+{
+  "model": "opus",
+  "effortLevel": "medium",
+  "tui": "fullscreen",
+  "attribution": { "commit": "", "pr": "" },
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false,
+  "fileCheckpointingEnabled": false,
+  "showTurnDuration": false,
+  "terminalProgressBarEnabled": false
+}
